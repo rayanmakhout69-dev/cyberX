@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberX | Ciberseguridad Avanzada</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+html{scroll-behavior:smooth;scroll-padding-top:90px;}
+body{background:#050b18;color:white;line-height:1.7;}
+header{background:#081120;padding:20px;position:sticky;top:0;z-index:1000;}
+nav{display:flex;justify-content:space-between;align-items:center;}
+nav ul{display:flex;gap:20px;list-style:none;}
+nav a{color:#00ffe0;text-decoration:none;font-weight:bold;}
+nav a:hover{color:white;}
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),url('https://images.unsplash.com/photo-1510511459019-5dda7724fd87') center/cover;}
+.hero h1{font-size:60px;color:#00ffe0;}
+.hero p{max-width:900px;font-size:20px;padding:20px;}
+section{padding:110px 10% 80px;}
+h2{margin-bottom:30px;text-align:center;font-size:32px;color:#00ffe0;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;}
+.card{background:#111827;padding:30px;border-radius:15px;transition:0.3s;}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 18px #00ffe0;}
+.btn{background:#00ffe0;color:black;padding:10px 18px;border-radius:20px;text-decoration:none;display:inline-block;margin-top:10px;font-weight:bold;}
+footer{background:black;text-align:center;padding:20px;margin-top:50px;}
+</style>
+</head>
+<body>
+
+<!-- ===== MENÚ PRO ===== -->
+<nav id="main-nav">
+  <div class="nav-inner">
+
+    <div class="nav-logo">
+      <span class="logo-bracket">[</span>
+      CyberX
+      <span class="logo-bracket">]</span>
+    </div>
+
+    <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul id="nav-links">
+      <li><a href="#ciberseguridad"><span class="nav-icon">🛡️</span><span class="nav-text">Ciberseguridad</span></a></li>
+      <li><a href="#riesgos"><span class="nav-icon">⚠️</span><span class="nav-text">Riesgos</span></a></li>
+      <li><a href="#casos"><span class="nav-icon">💥</span><span class="nav-text">Casos Reales</span></a></li>
+      <li><a href="#herramientas"><span class="nav-icon">🔧</span><span class="nav-text">Herramientas</span></a></li>
+      <li><a href="#apt_explicacion"><span class="nav-icon">🕶️</span><span class="nav-text">APT</span></a></li>
+      <li><a href="#sabermas"><span class="nav-icon">📚</span><span class="nav-text">Saber Más</span></a></li>
+      <li><a href="#conceptos-pro"><span class="nav-icon">🔐</span><span class="nav-text">Conceptos</span></a></li>
+      <li><a href="#identidad"><span class="nav-icon">👤</span><span class="nav-text">Identidad</span></a></li>
+      <li><a href="#test-contrasenas"><span class="nav-icon">🔑</span><span class="nav-text">Test Contraseñas</span></a></li>
+      <li><a href="#quiz"><span class="nav-icon">🎯</span><span class="nav-text">Quiz</span></a></li>
+      <li><a href="#presentacion" class="nav-cta"><span class="nav-icon">📄</span><span class="nav-text">Presentación</span></a></li>
+    </ul>
+
+  </div>
+  <div class="nav-glow-line"></div>
+</nav>
+
+<style>
+/* ── NAV WRAPPER ── */
+#main-nav{
+  position:sticky;
+  top:0;
+  z-index:9999;
+  background:rgba(4,10,24,0.92);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid transparent;
+  box-shadow:0 1px 0 rgba(0,255,224,0.12), 0 8px 32px rgba(0,0,0,0.6);
+}
+
+/* animated bottom line */
+.nav-glow-line{
+  height:2px;
+  background:linear-gradient(90deg,transparent,#00ffe0,#4d7dff,#00ffe0,transparent);
+  background-size:200% 100%;
+  animation:navline 4s linear infinite;
+}
+@keyframes navline{
+  0%{background-position:0% 0%;}
+  100%{background-position:200% 0%;}
+}
+
+/* ── INNER FLEX ── */
+.nav-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  height:68px;
+  max-width:1600px;
+  margin:0 auto;
+}
+
+/* ── LOGO ── */
+.nav-logo{
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:4px;
+  background:linear-gradient(90deg,#00ffe0,#4d7dff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  flex-shrink:0;
+  font-family:'Segoe UI',sans-serif;
+  text-transform:uppercase;
+  position:relative;
+}
+.logo-bracket{
+  -webkit-text-fill-color:#00ffe0;
+  opacity:0.6;
+  font-weight:300;
+}
+
+/* ── LINKS LIST ── */
+#nav-links{
+  display:flex;
+  align-items:center;
+  gap:2px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+/* ── EACH LINK ── */
+#nav-links li a{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  color:#8ba8c4;
+  text-decoration:none;
+  font-size:12.5px;
+  font-weight:600;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid transparent;
+  transition:all 0.25s ease;
+  white-space:nowrap;
+  letter-spacing:0.4px;
+  position:relative;
+  overflow:hidden;
+}
+#nav-links li a::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(0,255,224,0.08),rgba(77,125,255,0.08));
+  opacity:0;
+  transition:0.25s;
+  border-radius:10px;
+}
+#nav-links li a:hover{
+  color:#00ffe0;
+  border-color:rgba(0,255,224,0.25);
+  box-shadow:0 0 12px rgba(0,255,224,0.15), inset 0 0 12px rgba(0,255,224,0.05);
+  transform:translateY(-1px);
+}
+#nav-links li a:hover::before{opacity:1;}
+
+.nav-icon{font-size:14px;line-height:1;}
+.nav-text{line-height:1;}
+
+/* ── CTA BUTTON (último enlace) ── */
+#nav-links li a.nav-cta{
+  background:linear-gradient(135deg,rgba(0,255,224,0.12),rgba(77,125,255,0.12));
+  border-color:rgba(0,255,224,0.3);
+  color:#00ffe0;
+}
+#nav-links li a.nav-cta:hover{
+  background:linear-gradient(135deg,rgba(0,255,224,0.22),rgba(77,125,255,0.22));
+  box-shadow:0 0 20px rgba(0,255,224,0.25);
+}
+
+/* ── ACTIVE STATE (JS) ── */
+#nav-links li a.active{
+  color:#00ffe0;
+  border-color:rgba(0,255,224,0.35);
+  background:rgba(0,255,224,0.08);
+}
+
+/* ── HAMBURGER ── */
+.nav-toggle{
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+  background:rgba(0,255,224,0.06);
+  border:1px solid rgba(0,255,224,0.25);
+  padding:10px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.nav-toggle:hover{
+  background:rgba(0,255,224,0.12);
+  box-shadow:0 0 12px rgba(0,255,224,0.2);
+}
+.nav-toggle span{
+  display:block;
+  width:22px;
+  height:2px;
+  background:#00ffe0;
+  border-radius:2px;
+  transition:0.3s;
+}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-toggle.open span:nth-child(2){opacity:0;}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* ── MOBILE ── */
+@media(max-width:1000px){
+  .nav-toggle{display:flex;}
+  #nav-links{
+    display:none;
+    flex-direction:column;
+    align-items:stretch;
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    background:rgba(4,10,24,0.98);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(0,255,224,0.15);
+    padding:12px 20px 20px;
+    gap:4px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.6);
+  }
+  #nav-links.open{display:flex;}
+  #nav-links li a{font-size:14px;padding:12px 14px;}
+}
+</style>
+
+<script>
+function toggleMenu(){
+  const btn = document.querySelector('.nav-toggle');
+  const links = document.getElementById('nav-links');
+  btn.classList.toggle('open');
+  links.classList.toggle('open');
+}
+document.querySelectorAll('#nav-links a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    document.querySelector('.nav-toggle').classList.remove('open');
+    document.getElementById('nav-links').classList.remove('open');
+  });
+});
+
+/* Active link on scroll */
+window.addEventListener('scroll',()=>{
+  const sections = document.querySelectorAll('section[id], div[id]');
+  let current = '';
+  sections.forEach(sec=>{
+    if(window.scrollY >= sec.offsetTop - 100) current = sec.id;
+  });
+  document.querySelectorAll('#nav-links a').forEach(a=>{
+    a.classList.remove('active');
+    if(a.getAttribute('href') === '#'+current) a.classList.add('active');
+  });
+});
+</script>
+
+<div style="text-align:center;padding:60px 20px 30px;background:#050b18;">
+  <h1 style="font-size:80px;font-weight:900;letter-spacing:6px;background:linear-gradient(90deg,#00ffe0,#4d7dff,#00ffe0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Segoe UI',sans-serif;">CyberX</h1>
+  <p style="color:#5a7a9a;letter-spacing:4px;font-size:15px;margin-top:10px;">CIBERSEGURIDAD AVANZADA</p>
+</div>
+
+<section id="ciberseguridad" class="cybersecurity-section">
+  <div class="cyber-card intro-card">
+    <h2>¿Qué es la Ciberseguridad?</h2>
+    <p>La ciberseguridad es el conjunto de tecnologías, procesos y estrategias diseñadas para proteger sistemas informáticos, redes, dispositivos y datos frente a ataques digitales, accesos no autorizados y amenazas cibernéticas.</p>
+    <p>Su principal objetivo es garantizar la seguridad de la información, preservar la privacidad y mantener la continuidad operativa en los entornos digitales modernos.</p>
+  </div>
+
+  <div class="cyber-grid">
+    <div class="cyber-card importance-card">
+      <h3>🌐 Importancia</h3>
+      <div class="cyber-list">
+        <div class="list-item">🔒 Protección de datos sensibles</div>
+        <div class="list-item">🏢 Seguridad empresarial</div>
+        <div class="list-item">💳 Prevención de fraudes digitales</div>
+        <div class="list-item">⚡ Continuidad operativa</div>
+      </div>
+    </div>
+    <div class="cyber-card threats-card">
+      <h3>⚠️ Amenazas Comunes</h3>
+      <div class="threats-grid">
+        <div class="threat">🦠 Malware</div>
+        <div class="threat">🎣 Phishing</div>
+        <div class="threat">🔐 Ransomware</div>
+        <div class="threat">👨‍💻 Hackers</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cyber-card pillars-card">
+    <h2>🔐 Principios Fundamentales</h2>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon confidential">🔒</div>
+        <h3>Confidencialidad</h3>
+        <p>Garantiza que la información solo pueda ser accesible por usuarios autorizados.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon integrity">🛡️</div>
+        <h3>Integridad</h3>
+        <p>Asegura que los datos no sean alterados de manera no autorizada.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon availability">⚡</div>
+        <h3>Disponibilidad</h3>
+        <p>Los sistemas y servicios deben permanecer accesibles cuando se necesiten.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:700px;margin:30px auto;padding:10px;border:3px solid #00ffe0;border-radius:15px;box-shadow:0 0 20px rgba(0,255,224,0.3);background:#0b1220;">
+  <img src="https://cibersafety.com/wp-content/uploads/2024/05/Ciberseguridad.jpg" alt="Ciberseguridad" style="width:100%;border-radius:10px;display:block;">
+</div>
+
+<!-- ===== SECCIÓN RIESGOS ===== -->
+<section id="riesgos">
+  <div class="riesgos-header">
+    <span class="badge-riesgos">THREAT LEVEL</span>
+    <h2>⚠️ Principales riesgos en Internet</h2>
+    <p>Conocer las amenazas digitales es clave para proteger datos, dispositivos y tu identidad en línea.</p>
+  </div>
+  <div class="riesgos-grid">
+    <div class="riesgo-card"><div class="icon">🎣</div><h3>Phishing</h3><p>Engaños mediante correos, mensajes o webs falsas que imitan servicios reales para robar contraseñas, datos bancarios o información personal.</p></div>
+    <div class="riesgo-card"><div class="icon">🦠</div><h3>Malware</h3><p>Software malicioso como virus, troyanos o spyware que daña sistemas, roba datos o permite control remoto del dispositivo.</p></div>
+    <div class="riesgo-card"><div class="icon">🔒</div><h3>Ransomware</h3><p>Bloquea archivos o sistemas cifrándolos y exige un rescate económico para recuperarlos.</p></div>
+    <div class="riesgo-card"><div class="icon">🧑‍💻</div><h3>Robo de identidad</h3><p>Uso de datos personales robados para suplantar identidad y cometer fraudes o accesos ilegales.</p></div>
+    <div class="riesgo-card"><div class="icon">👁️</div><h3>Spyware</h3><p>Software espía oculto que recopila información como contraseñas, mensajes o hábitos de navegación.</p></div>
+    <div class="riesgo-card"><div class="icon">🧠</div><h3>Fake News</h3><p>Noticias falsas diseñadas para engañar o manipular a los usuarios en internet y redes sociales.</p></div>
+  </div>
+</section>
+
+<style>
+#riesgos{padding:130px 8%;background:radial-gradient(circle at top,#0f172a,#020617);color:white;font-family:'Poppins',sans-serif;position:relative;overflow:hidden;}
+.riesgos-header{text-align:center;margin-bottom:90px;}
+.badge-riesgos{display:inline-block;padding:10px 20px;border-radius:50px;background:rgba(255,0,80,.1);border:1px solid rgba(255,0,80,.3);color:#ff4d6d;font-weight:700;letter-spacing:2px;font-size:13px;margin-bottom:25px;}
+.riesgos-header h2{font-size:56px;margin-bottom:20px;color:#ff4d6d;text-shadow:0 0 20px rgba(255,77,109,.4);}
+.riesgos-header p{max-width:800px;margin:auto;color:#cbd5e1;font-size:18px;line-height:1.8;}
+.riesgos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:35px;}
+.riesgo-card{position:relative;background:rgba(15,23,42,.8);border:1px solid rgba(255,77,109,.15);border-radius:25px;padding:40px;transition:.4s;overflow:hidden;backdrop-filter:blur(10px);box-shadow:0 0 25px rgba(255,77,109,.05);}
+.riesgo-card::before{content:"";position:absolute;width:200%;height:200%;top:-100%;left:-120%;background:linear-gradient(45deg,transparent,rgba(255,77,109,.08),transparent);transform:rotate(25deg);transition:1s;}
+.riesgo-card:hover::before{left:100%;}
+.riesgo-card:hover{transform:translateY(-12px);border-color:#ff4d6d;box-shadow:0 0 40px rgba(255,77,109,.25);}
+.icon{width:80px;height:80px;display:flex;align-items:center;justify-content:center;font-size:38px;border-radius:22px;background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.25);margin-bottom:25px;box-shadow:0 0 20px rgba(255,77,109,.15);}
+.riesgo-card h3{font-size:26px;margin-bottom:15px;color:#ff4d6d;}
+.riesgo-card p{color:#d1d5db;line-height:1.8;font-size:16px;}
+</style>
+
+<div style="max-width:700px;margin:30px auto;padding:10px;border:3px solid #00ffe0;border-radius:15px;box-shadow:0 0 20px rgba(0,255,224,0.3);background:#0b1220;">
+  <img src="https://formacion.camarabilbao.com/wp-content/uploads/sites/4/2024/02/ciberdelincuente.jpg" alt="Ciberseguridad" style="width:100%;border-radius:10px;display:block;">
+</div>
+
+<!-- ===== SECCIÓN CASOS ===== -->
+<section id="casos">
+  <div class="casos-header">
+    <span class="badge-casos">CYBER INCIDENTS</span>
+    <h2>💥 Casos reales importantes</h2>
+    <p>Estos ataques marcaron la historia de la ciberseguridad y demostraron el impacto real de las amenazas digitales a nivel mundial.</p>
+  </div>
+  <div class="casos-grid">
+    <div class="caso-card"><div class="caso-icon">🔥</div><h3>WannaCry (2017)</h3><p>Uno de los ransomware más devastadores. Se propagó globalmente explotando vulnerabilidades en Windows, afectando hospitales, empresas y gobiernos en más de 150 países.</p><span class="tag danger">RANSOMWARE</span></div>
+    <div class="caso-card"><div class="caso-icon">📱</div><h3>Facebook Data Leak (2019–2021)</h3><p>Filtración masiva de datos de más de 500 millones de usuarios, exponiendo números de teléfono, correos y datos personales en internet.</p><span class="tag info">DATA BREACH</span></div>
+    <div class="caso-card"><div class="caso-icon">⛽</div><h3>Colonial Pipeline (2021)</h3><p>Ataque que paralizó una de las mayores redes de combustible en EE.UU., afectando el suministro de energía y demostrando el impacto en infraestructuras críticas.</p><span class="tag warning">CRITICAL INFRASTRUCTURE</span></div>
+  </div>
+</section>
+
+<style>
+#casos{padding:140px 8%;background:radial-gradient(circle at bottom,#020617,#0f172a);color:white;font-family:'Poppins',sans-serif;position:relative;overflow:hidden;}
+.casos-header{text-align:center;margin-bottom:90px;}
+.badge-casos{display:inline-block;padding:10px 22px;border-radius:50px;background:rgba(255,170,0,.1);border:1px solid rgba(255,170,0,.3);color:#ffb703;font-weight:700;letter-spacing:2px;font-size:13px;margin-bottom:25px;}
+.casos-header h2{font-size:56px;color:#ffb703;margin-bottom:20px;text-shadow:0 0 25px rgba(255,183,3,.4);}
+.casos-header p{max-width:850px;margin:auto;color:#cbd5e1;font-size:18px;line-height:1.8;}
+.casos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:35px;}
+.caso-card{position:relative;background:rgba(15,23,42,.75);border:1px solid rgba(255,183,3,.15);border-radius:25px;padding:40px;overflow:hidden;transition:.4s;backdrop-filter:blur(12px);box-shadow:0 0 25px rgba(255,183,3,.05);}
+.caso-card::before{content:"";position:absolute;width:200%;height:200%;top:-120%;left:-120%;background:linear-gradient(45deg,transparent,rgba(255,183,3,.08),transparent);transform:rotate(25deg);transition:1s;}
+.caso-card:hover::before{left:100%;}
+.caso-card:hover{transform:translateY(-12px);border-color:#ffb703;box-shadow:0 0 45px rgba(255,183,3,.25);}
+.caso-icon{width:85px;height:85px;display:flex;align-items:center;justify-content:center;font-size:40px;border-radius:22px;background:rgba(255,183,3,.1);border:1px solid rgba(255,183,3,.25);margin-bottom:25px;box-shadow:0 0 20px rgba(255,183,3,.15);}
+.caso-card h3{font-size:26px;margin-bottom:15px;color:#ffb703;}
+.caso-card p{color:#d1d5db;line-height:1.8;font-size:16px;}
+.tag{display:inline-block;margin-top:20px;padding:8px 14px;border-radius:50px;font-size:12px;font-weight:700;letter-spacing:1px;border:1px solid rgba(255,255,255,.15);}
+.tag.danger{color:#ff4d6d;background:rgba(255,77,109,.1);border-color:rgba(255,77,109,.3);}
+.tag.info{color:#00e5ff;background:rgba(0,229,255,.1);border-color:rgba(0,229,255,.3);}
+.tag.warning{color:#ffb703;background:rgba(255,183,3,.1);border-color:rgba(255,183,3,.3);}
+</style>
+
+<div style="max-width:700px;margin:30px auto;padding:10px;border:3px solid #00ffe0;border-radius:15px;box-shadow:0 0 20px rgba(0,255,224,0.3);background:#0b1220;">
+  <img src="https://www.auditool.org/images/images/ciber.jpg" alt="Ciberseguridad" style="width:100%;border-radius:10px;display:block;">
+</div>
+
+<!-- ===== HERRAMIENTAS PRO ===== -->
+<section id="herramientas">
+  <div class="herr-header">
+    <span class="herr-badge">SECURITY TOOLKIT</span>
+    <h2>🔧 Medidas y Herramientas de Protección</h2>
+    <p>Las mejores herramientas del sector para mantener tu seguridad digital al máximo nivel.</p>
+  </div>
+  <div class="herr-grid">
+    <div class="herr-card">
+      <div class="herr-icon">🔍</div>
+      <div class="herr-info">
+        <h3>VirusTotal</h3>
+        <p>Analiza archivos y enlaces sospechosos contra más de 70 motores antivirus simultáneamente.</p>
+        <a href="https://www.virustotal.com" target="_blank" class="herr-btn">Abrir <span>→</span></a>
+      </div>
+    </div>
+    <div class="herr-card">
+      <div class="herr-icon">🕵️</div>
+      <div class="herr-info">
+        <h3>Have I Been Pwned</h3>
+        <p>Comprueba si tu correo o contraseña han sido filtrados en alguna brecha de datos conocida.</p>
+        <a href="https://haveibeenpwned.com" target="_blank" class="herr-btn">Abrir <span>→</span></a>
+      </div>
+    </div>
+    <div class="herr-card">
+      <div class="herr-icon">🛡️</div>
+      <div class="herr-info">
+        <h3>Malwarebytes</h3>
+        <p>Antivirus avanzado con detección en tiempo real contra malware, ransomware y amenazas digitales.</p>
+        <a href="https://www.malwarebytes.com" target="_blank" class="herr-btn">Abrir <span>→</span></a>
+      </div>
+    </div>
+    <div class="herr-card">
+      <div class="herr-icon">🌐</div>
+      <div class="herr-info">
+        <h3>NordVPN</h3>
+        <p>Protege tu privacidad cifrando tu conexión y ocultando tu dirección IP en Internet.</p>
+        <a href="https://nordvpn.com" target="_blank" class="herr-btn">Abrir <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+#herramientas{padding:120px 8%;background:radial-gradient(circle at top right,rgba(0,229,255,0.06),transparent 50%),radial-gradient(circle at bottom left,rgba(77,125,255,0.06),transparent 50%),#060d1f;color:white;font-family:'Poppins',sans-serif;position:relative;overflow:hidden;}
+.herr-header{text-align:center;margin-bottom:70px;}
+.herr-badge{display:inline-block;padding:10px 22px;border-radius:50px;background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.3);color:#00e5ff;font-size:13px;font-weight:700;letter-spacing:3px;margin-bottom:25px;}
+.herr-header h2{font-size:52px;color:#00e5ff;margin-bottom:18px;text-shadow:0 0 30px rgba(0,229,255,0.4);}
+.herr-header p{max-width:700px;margin:auto;color:#cbd5e1;font-size:18px;line-height:1.8;}
+.herr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:28px;}
+.herr-card{display:flex;align-items:center;gap:28px;position:relative;background:rgba(10,18,38,0.9);border:1px solid rgba(0,229,255,0.12);border-radius:24px;padding:36px;transition:0.4s;overflow:hidden;backdrop-filter:blur(12px);box-shadow:0 0 25px rgba(0,229,255,0.04);}
+.herr-card::before{content:'';position:absolute;left:0;top:0;width:4px;height:100%;background:linear-gradient(180deg,#00e5ff,#4d7dff);transform:scaleY(0);transition:0.4s;transform-origin:top;}
+.herr-card:hover::before{transform:scaleY(1);}
+.herr-card:hover{transform:translateX(8px);border-color:rgba(0,229,255,0.3);box-shadow:0 0 40px rgba(0,229,255,0.15);}
+.herr-icon{font-size:40px;flex-shrink:0;width:85px;height:85px;display:flex;align-items:center;justify-content:center;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);border-radius:22px;box-shadow:0 0 20px rgba(0,229,255,0.1);}
+.herr-info h3{font-size:22px;color:#00e5ff;margin-bottom:10px;}
+.herr-info p{color:#c8d6e8;font-size:15px;line-height:1.75;margin-bottom:16px;}
+.herr-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;background:linear-gradient(135deg,rgba(0,229,255,0.12),rgba(77,125,255,0.12));border:1px solid rgba(0,229,255,0.3);color:#00e5ff;text-decoration:none;border-radius:50px;font-size:14px;font-weight:700;transition:0.3s;}
+.herr-btn:hover{background:linear-gradient(135deg,rgba(0,229,255,0.25),rgba(77,125,255,0.25));box-shadow:0 0 18px rgba(0,229,255,0.25);transform:scale(1.04);}
+.herr-btn span{display:inline-block;transition:0.3s;}
+.herr-btn:hover span{transform:translateX(4px);}
+@media(max-width:768px){#herramientas{padding:80px 6%;}.herr-header h2{font-size:34px;}.herr-grid{grid-template-columns:1fr;}.herr-card{flex-direction:column;text-align:center;}}
+</style>
+
+<!-- ===== APT ===== -->
+<section id="apt_explicacion">
+  <div class="apt-header">
+    <span class="tag">CIBERSEGURIDAD AVANZADA</span>
+    <h2>🕶️ ¿Qué es un ataque APT?</h2>
+    <p class="intro">Las amenazas persistentes avanzadas son uno de los ataques más peligrosos y silenciosos del mundo digital moderno.</p>
+  </div>
+  <div class="apt-container">
+    <div class="apt-card"><div class="apt-icon">💻</div><h3>Infiltración silenciosa</h3><p>Un APT (Advanced Persistent Threat) es un ataque sofisticado donde un hacker consigue entrar en una red y permanecer oculto durante largos periodos sin ser detectado.</p></div>
+    <div class="apt-card"><div class="apt-icon">🕵️</div><h3>Espionaje y robo</h3><p>Su objetivo no suele ser destruir sistemas rápidamente, sino espiar, robar información sensible o controlar infraestructuras críticas de forma silenciosa.</p></div>
+    <div class="apt-card"><div class="apt-icon">⚡</div><h3>Técnicas avanzadas</h3><p>Los atacantes utilizan movimiento lateral, robo de credenciales válidas y herramientas legítimas del sistema para evitar levantar sospechas.</p></div>
+    <div class="apt-card"><div class="apt-icon">📡</div><h3>Difícil de detectar</h3><p>Detectar un APT requiere monitorización constante, análisis de tráfico, inteligencia de amenazas y conocimientos avanzados de ciberseguridad.</p></div>
+  </div>
+</section>
+
+<style>
+#apt_explicacion{padding:110px 8%;background:linear-gradient(135deg,#020617,#0f172a,#111827);color:white;overflow:hidden;position:relative;font-family:'Poppins',sans-serif;}
+#apt_explicacion::before{content:"";position:absolute;width:500px;height:500px;background:rgba(0,229,255,.08);filter:blur(120px);top:-150px;right:-150px;border-radius:50%;}
+.apt-header{text-align:center;margin-bottom:80px;position:relative;z-index:2;}
+.tag{display:inline-block;padding:10px 22px;border-radius:50px;background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.25);color:#00e5ff;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:25px;}
+.apt-header h2{font-size:56px;margin-bottom:25px;color:#00e5ff;text-shadow:0 0 25px rgba(0,229,255,.5);}
+.intro{max-width:750px;margin:auto;color:#cbd5e1;font-size:20px;line-height:1.8;}
+.apt-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:35px;position:relative;z-index:2;}
+.apt-card{background:rgba(15,23,42,.92);border-radius:25px;padding:40px 35px;border:1px solid rgba(0,229,255,.12);transition:.45s;position:relative;overflow:hidden;box-shadow:0 0 30px rgba(0,229,255,.06);}
+.apt-card::after{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,#00e5ff,#00bcd4);transform:scaleX(0);transition:.4s;transform-origin:left;}
+.apt-card:hover::after{transform:scaleX(1);}
+.apt-card:hover{transform:translateY(-12px);border-color:#00e5ff;box-shadow:0 0 40px rgba(0,229,255,.25);}
+.apt-icon{width:80px;height:80px;display:flex;align-items:center;justify-content:center;font-size:36px;border-radius:22px;margin-bottom:28px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.25);box-shadow:0 0 25px rgba(0,229,255,.15);}
+.apt-card h3{font-size:26px;margin-bottom:18px;color:#00e5ff;}
+.apt-card p{color:#d1d5db;line-height:1.9;font-size:16px;}
+@media(max-width:768px){#apt_explicacion{padding:90px 6%;}.apt-header h2{font-size:38px;}.intro{font-size:16px;}.apt-card{padding:30px;}}
+</style>
+
+<!-- ===== SABER MÁS ===== -->
+<section id="sabermas">
+  <h2>📚 Saber Más sobre Ciberseguridad</h2>
+  <p class="subtexto">Aprende más viendo estos vídeos sobre ciberseguridad y seguridad digital.</p>
+  <div class="videos-container">
+    <div class="video-card">
+      <div class="video-img"><img src="https://img.youtube.com/vi/3G8yJaudGC0/maxresdefault.jpg" alt="Qué es la Ciberseguridad"></div>
+      <div class="video-content"><h3>¿Qué es la Ciberseguridad?</h3><p>Descubre el mundo de la seguridad digital, hackers éticos y protección online.</p><a href="https://youtu.be/3G8yJaudGC0" target="_blank">▶ Ver vídeo</a></div>
+    </div>
+    <div class="video-card">
+      <div class="video-img"><img src="https://img.youtube.com/vi/NvG3_g-8eHM/maxresdefault.jpg" alt="Cómo protegerte en Internet"></div>
+      <div class="video-content"><h3>Cómo protegerte en Internet</h3><p>Aprende métodos efectivos para navegar seguro y evitar ataques online.</p><a href="https://youtu.be/NvG3_g-8eHM" target="_blank">🔐 Ver vídeo</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#sabermas{padding:100px 10%;background:radial-gradient(circle at top left,#0f172a,#020617);text-align:center;color:white;font-family:'Poppins',sans-serif;}
+#sabermas h2{font-size:48px;margin-bottom:15px;color:#00e5ff;text-shadow:0 0 15px rgba(0,229,255,.6);}
+.subtexto{font-size:18px;color:#cbd5e1;margin-bottom:60px;max-width:700px;margin-left:auto;margin-right:auto;line-height:1.6;}
+.videos-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:35px;}
+.video-card{background:rgba(15,23,42,.95);border-radius:20px;overflow:hidden;transition:.4s;border:1px solid rgba(0,229,255,.2);box-shadow:0 0 25px rgba(0,229,255,.08);position:relative;}
+.video-card:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 0 35px rgba(0,229,255,.35);}
+.video-img{overflow:hidden;}
+.video-img img{width:100%;height:220px;object-fit:cover;display:block;transition:.5s;}
+.video-card:hover img{transform:scale(1.08);}
+.video-content{padding:25px;}
+.video-content h3{font-size:24px;color:#00e5ff;margin-bottom:15px;}
+.video-content p{color:#d1d5db;font-size:16px;line-height:1.7;margin-bottom:25px;}
+.video-content a{display:inline-block;padding:12px 28px;background:linear-gradient(90deg,#00e5ff,#00bcd4);color:#000;text-decoration:none;border-radius:50px;font-weight:700;transition:.3s;box-shadow:0 0 15px rgba(0,229,255,.4);}
+.video-content a:hover{background:white;transform:scale(1.05);box-shadow:0 0 25px rgba(255,255,255,.5);}
+@media(max-width:768px){#sabermas{padding:70px 6%;}#sabermas h2{font-size:34px;}.subtexto{font-size:16px;}.video-img img{height:200px;}}
+</style>
+
+<!-- ===== CONCEPTOS AVANZADOS ===== -->
+<section id="conceptos-pro">
+  <div class="titulo-box">
+    <h2>🛡️ Conceptos Avanzados de Ciberseguridad</h2>
+    <p>Aprende las amenazas y tecnologías más importantes del mundo digital moderno.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="cyber-card"><div class="icon">🎭</div><h3>Ingeniería Social</h3><p>Técnica utilizada por atacantes para manipular psicológicamente a las personas y conseguir acceso a información confidencial.</p></div>
+    <div class="cyber-card"><div class="icon">💀</div><h3>Zero-Day</h3><p>Vulnerabilidades desconocidas que son explotadas antes de que exista una solución. Son extremadamente peligrosas porque no hay parches disponibles.</p></div>
+    <div class="cyber-card"><div class="icon">🔐</div><h3>Cifrado de Datos</h3><p>Método que transforma la información en un formato ilegible para protegerla. Solo usuarios autorizados pueden descifrar los datos.</p></div>
+    <div class="cyber-card"><div class="icon">📲</div><h3>Autenticación 2FA</h3><p>Sistema de seguridad que añade una segunda verificación además de la contraseña, como códigos SMS o aplicaciones de autenticación.</p></div>
+    <div class="cyber-card"><div class="icon">🦠</div><h3>Malware Avanzado</h3><p>Amenazas complejas como spyware, rootkits o troyanos bancarios capaces de ocultarse durante largos periodos robando información.</p></div>
+  </div>
+</section>
+
+<style>
+#conceptos-pro{padding:100px 8%;background:radial-gradient(circle at top,#0f172a,#020617 70%);color:white;font-family:'Poppins',sans-serif;}
+.titulo-box{text-align:center;margin-bottom:70px;}
+.titulo-box h2{font-size:50px;color:#00e5ff;margin-bottom:20px;text-shadow:0 0 20px rgba(0,229,255,.6);}
+.titulo-box p{color:#cbd5e1;font-size:18px;max-width:800px;margin:auto;line-height:1.7;}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:35px;}
+.cyber-card{position:relative;background:rgba(15,23,42,.95);padding:35px;border-radius:25px;overflow:hidden;border:1px solid rgba(0,229,255,.15);transition:.4s;box-shadow:0 0 25px rgba(0,229,255,.08);}
+.cyber-card::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent,rgba(0,229,255,.08),transparent);transform:rotate(25deg);transition:.7s;}
+.cyber-card:hover::before{left:100%;}
+.cyber-card:hover{transform:translateY(-12px) scale(1.02);border-color:#00e5ff;box-shadow:0 0 35px rgba(0,229,255,.35);}
+.cyber-card h3{font-size:26px;margin-bottom:18px;color:#00e5ff;}
+.cyber-card p{color:#d1d5db;line-height:1.8;font-size:16px;}
+@media(max-width:768px){#conceptos-pro{padding:80px 6%;}.titulo-box h2{font-size:36px;}.cyber-card{padding:28px;}}
+</style>
+
+<!-- ===== IDENTIDAD DIGITAL PRO ===== -->
+<section id="identidad">
+
+  <div class="id-header">
+    <span class="id-badge">IDENTIDAD DIGITAL</span>
+    <h2>👤 ¿Qué es la Identidad Digital?</h2>
+    <p>La identidad digital es el conjunto de datos, actividades, perfiles, publicaciones e interacciones que una persona genera en Internet. Representa quién eres dentro del entorno digital.</p>
+  </div>
+
+  <!-- CARDS PRINCIPALES -->
+  <div class="id-grid">
+
+    <div class="id-card">
+      <div class="id-icon">🌐</div>
+      <h3>Definición</h3>
+      <p>La identidad digital incluye nombres de usuario, fotografías, publicaciones, comentarios, datos personales y cualquier acción realizada dentro de Internet.</p>
+    </div>
+
+    <div class="id-card">
+      <div class="id-icon">📊</div>
+      <h3>Huella Digital</h3>
+      <p>Cada búsqueda, comentario o fotografía deja un rastro conocido como huella digital. Esta información puede permanecer durante años y ser usada para identificarte.</p>
+    </div>
+
+    <div class="id-card">
+      <div class="id-icon">🔒</div>
+      <h3>Seguridad</h3>
+      <p>Proteger la identidad digital es esencial para evitar robos de cuentas, suplantaciones de identidad, fraudes online y filtraciones de datos personales.</p>
+    </div>
+
+    <div class="id-card">
+      <div class="id-icon">👤</div>
+      <h3>Reputación Online</h3>
+      <p>Todo lo publicado en Internet influye en cómo te perciben empresas e instituciones. Una buena reputación digital abre oportunidades académicas y profesionales.</p>
+    </div>
+
+    <div class="id-card">
+      <div class="id-icon">⚠️</div>
+      <h3>Riesgos</h3>
+      <p>Los principales riesgos incluyen phishing, robo de credenciales, ciberacoso, exposición de información personal y suplantación de identidad mediante ingeniería social.</p>
+    </div>
+
+    <div class="id-card">
+      <div class="id-icon">🛡️</div>
+      <h3>Protección</h3>
+      <p>Usa contraseñas seguras, autenticación en dos factores, configuraciones de privacidad adecuadas y mantén actualizado el software de tus dispositivos.</p>
+    </div>
+
+  </div>
+
+  <!-- BLOQUE IMPORTANCIA -->
+  <div class="id-importancia">
+    <div class="id-importancia-icon">💡</div>
+    <div>
+      <h3>Importancia de la Identidad Digital</h3>
+      <p>En la actualidad, la identidad digital es tan importante como la identidad en el mundo real. Las personas estudian, trabajan, compran y se comunican a través de Internet. Proteger tu información personal reduce riesgos de fraude, mejora tu privacidad, fortalece tu reputación online y te permite usar la tecnología de forma responsable y segura.</p>
+    </div>
+  </div>
+
+  <!-- BUENAS PRÁCTICAS -->
+  <div class="id-tips-header">
+    <h3>✅ Buenas Prácticas de Protección</h3>
+  </div>
+
+  <div class="id-tips-grid">
+    <div class="id-tip">
+      <div class="id-tip-icon">🔑</div>
+      <h4>Contraseñas Seguras</h4>
+      <p>Utiliza contraseñas largas, complejas y únicas para cada servicio online.</p>
+    </div>
+    <div class="id-tip">
+      <div class="id-tip-icon">📱</div>
+      <h4>Activar 2FA</h4>
+      <p>Añade una segunda capa de seguridad mediante autenticación multifactor.</p>
+    </div>
+    <div class="id-tip">
+      <div class="id-tip-icon">👀</div>
+      <h4>Revisar Privacidad</h4>
+      <p>Controla quién puede ver tus datos y publicaciones en redes sociales.</p>
+    </div>
+    <div class="id-tip">
+      <div class="id-tip-icon">🚫</div>
+      <h4>Evitar Sospechosos</h4>
+      <p>No accedas a correos o mensajes de origen desconocido o dudoso.</p>
+    </div>
+    <div class="id-tip">
+      <div class="id-tip-icon">🔄</div>
+      <h4>Mantener Actualizado</h4>
+      <p>Actualiza sistemas y aplicaciones para corregir vulnerabilidades conocidas.</p>
+    </div>
+    <div class="id-tip">
+      <div class="id-tip-icon">📚</div>
+      <h4>Educación Digital</h4>
+      <p>Aprender sobre ciberseguridad es la mejor defensa frente a las amenazas.</p>
+    </div>
+  </div>
+
+</section>
+
+<style>
+/* ===== SECCIÓN ===== */
+#identidad{
+  padding:120px 8%;
+  background:
+    radial-gradient(circle at top left,rgba(0,255,255,0.07),transparent 45%),
+    radial-gradient(circle at bottom right,rgba(77,125,255,0.07),transparent 45%),
+    #060d1f;
+  color:white;
+  font-family:'Poppins',sans-serif;
+  position:relative;
+  overflow:hidden;
+}
+#identidad::before{
+  content:'';
+  position:absolute;
+  width:600px;height:600px;
+  background:rgba(0,255,255,0.04);
+  filter:blur(140px);
+  top:-200px;left:-200px;
+  border-radius:50%;
+  pointer-events:none;
+}
+#identidad::after{
+  content:'';
+  position:absolute;
+  width:500px;height:500px;
+  background:rgba(77,125,255,0.04);
+  filter:blur(140px);
+  bottom:-200px;right:-200px;
+  border-radius:50%;
+  pointer-events:none;
+}
+
+/* ===== HEADER ===== */
+.id-header{
+  text-align:center;
+  margin-bottom:80px;
+  position:relative;z-index:2;
+}
+.id-badge{
+  display:inline-block;
+  padding:10px 22px;
+  border-radius:50px;
+  background:rgba(0,255,255,0.1);
+  border:1px solid rgba(0,255,255,0.3);
+  color:#00ffff;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:3px;
+  margin-bottom:25px;
+}
+.id-header h2{
+  font-size:54px;
+  margin-bottom:22px;
+  color:#00ffff;
+  text-shadow:0 0 30px rgba(0,255,255,0.45);
+}
+.id-header p{
+  max-width:800px;
+  margin:auto;
+  color:#cbd5e1;
+  font-size:18px;
+  line-height:1.9;
+}
+
+/* ===== GRID CARDS ===== */
+.id-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+  margin-bottom:60px;
+  position:relative;z-index:2;
+}
+
+/* ===== CARD ===== */
+.id-card{
+  position:relative;
+  background:rgba(10,18,38,0.9);
+  border:1px solid rgba(0,255,255,0.12);
+  border-radius:24px;
+  padding:38px 32px;
+  transition:0.4s;
+  overflow:hidden;
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 25px rgba(0,255,255,0.04);
+}
+.id-card::before{
+  content:'';
+  position:absolute;
+  width:200%;height:200%;
+  top:-100%;left:-120%;
+  background:linear-gradient(45deg,transparent,rgba(0,255,255,0.07),transparent);
+  transform:rotate(25deg);
+  transition:0.9s;
+}
+.id-card:hover::before{left:100%;}
+.id-card::after{
+  content:'';
+  position:absolute;
+  left:0;top:0;
+  width:100%;height:3px;
+  background:linear-gradient(90deg,#00ffff,#4d7dff);
+  transform:scaleX(0);
+  transition:0.4s;
+  transform-origin:left;
+}
+.id-card:hover::after{transform:scaleX(1);}
+.id-card:hover{
+  transform:translateY(-12px);
+  border-color:rgba(0,255,255,0.35);
+  box-shadow:0 0 40px rgba(0,255,255,0.18);
+}
+
+/* ===== ICONO CARD ===== */
+.id-icon{
+  width:78px;height:78px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;
+  border-radius:20px;
+  background:rgba(0,255,255,0.08);
+  border:1px solid rgba(0,255,255,0.2);
+  margin-bottom:24px;
+  box-shadow:0 0 20px rgba(0,255,255,0.12);
+}
+.id-card h3{
+  font-size:22px;
+  margin-bottom:14px;
+  color:#00ffff;
+}
+.id-card p{
+  color:#c8d6e8;
+  line-height:1.85;
+  font-size:15px;
+}
+
+/* ===== IMPORTANCIA ===== */
+.id-importancia{
+  display:flex;
+  align-items:flex-start;
+  gap:30px;
+  background:linear-gradient(135deg,rgba(0,255,255,0.06),rgba(77,125,255,0.06));
+  border:1px solid rgba(0,255,255,0.18);
+  border-radius:24px;
+  padding:40px;
+  margin-bottom:70px;
+  position:relative;z-index:2;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 35px rgba(0,255,255,0.06);
+}
+.id-importancia-icon{
+  font-size:48px;
+  flex-shrink:0;
+  width:80px;height:80px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,255,255,0.1);
+  border:1px solid rgba(0,255,255,0.25);
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(0,255,255,0.15);
+}
+.id-importancia h3{
+  font-size:26px;
+  color:#00ffff;
+  margin-bottom:14px;
+}
+.id-importancia p{
+  color:#c8d6e8;
+  line-height:1.9;
+  font-size:16px;
+}
+
+/* ===== TIPS HEADER ===== */
+.id-tips-header{
+  text-align:center;
+  margin-bottom:35px;
+  position:relative;z-index:2;
+}
+.id-tips-header h3{
+  font-size:32px;
+  color:#00ffff;
+  text-shadow:0 0 20px rgba(0,255,255,0.4);
+}
+
+/* ===== TIPS GRID ===== */
+.id-tips-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:22px;
+  position:relative;z-index:2;
+}
+.id-tip{
+  background:rgba(10,18,38,0.85);
+  border-left:4px solid #00ffff;
+  border-radius:16px;
+  padding:26px 24px;
+  transition:0.35s;
+  border-top:1px solid rgba(0,255,255,0.08);
+  border-right:1px solid rgba(0,255,255,0.08);
+  border-bottom:1px solid rgba(0,255,255,0.08);
+  box-shadow:0 0 15px rgba(0,255,255,0.04);
+}
+.id-tip:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 25px rgba(0,255,255,0.15);
+  border-left-color:#4d7dff;
+  background:rgba(10,18,50,0.95);
+}
+.id-tip-icon{
+  font-size:28px;
+  margin-bottom:12px;
+}
+.id-tip h4{
+  font-size:17px;
+  color:#00ffff;
+  margin-bottom:10px;
+  font-weight:700;
+}
+.id-tip p{
+  color:#c0cedf;
+  font-size:14px;
+  line-height:1.75;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  #identidad{padding:80px 6%;}
+  .id-header h2{font-size:36px;}
+  .id-header p{font-size:16px;}
+  .id-importancia{flex-direction:column;gap:20px;}
+  .id-card{padding:28px 24px;}
+}
+</style>
+
+<!-- ===== TEST DE CONTRASEÑAS (NUEVO) ===== -->
+<section id="test-contrasenas" style="padding:100px 8%;background:radial-gradient(circle at top left,#00ffff22,transparent 35%),radial-gradient(circle at bottom right,#005eff22,transparent 35%),#0a0f1f;">
+  <div style="max-width:700px;margin:auto;">
+    <div style="text-align:center;margin-bottom:40px;">
+      <span style="display:inline-block;padding:8px 16px;border:1px solid #00ffff;color:#00ffff;border-radius:50px;margin-bottom:15px;font-size:13px;letter-spacing:2px;">PASSWORD SECURITY TEST</span>
+      <h2 style="background:linear-gradient(90deg,#00ffff,#4d7dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:36px;margin-bottom:15px;">Analizador de Contraseñas</h2>
+      <p style="color:#bfcbe0;line-height:1.8;">Introduce una contraseña para comprobar su nivel de seguridad. El sistema analizará longitud, mayúsculas, minúsculas, números y caracteres especiales.</p>
+    </div>
+
+    <input type="password" id="password-test" placeholder="Introduce tu contraseña..."
+      style="width:100%;padding:18px;border:1px solid rgba(0,255,255,0.2);outline:none;border-radius:15px;background:#11192e;color:white;font-size:18px;font-family:'Segoe UI',sans-serif;">
+
+    <div style="width:100%;height:20px;background:#1a223d;border-radius:50px;margin-top:25px;overflow:hidden;">
+      <div id="pw-bar" style="height:100%;width:0%;transition:.4s;border-radius:50px;"></div>
+    </div>
+
+    <div id="pw-score" style="text-align:center;font-size:28px;font-weight:bold;margin-top:20px;color:white;">0 / 10</div>
+    <div id="pw-level" style="text-align:center;margin-top:10px;font-size:20px;font-weight:600;color:#ff4444;">Muy Débil</div>
+
+    <div id="pw-details" style="margin-top:30px;">
+      <div style="background:#11192e;margin-bottom:12px;padding:15px;border-radius:12px;color:#d4def0;border-left:4px solid #ff4444;">❌ Mínimo 8 caracteres</div>
+      <div style="background:#11192e;margin-bottom:12px;padding:15px;border-radius:12px;color:#d4def0;border-left:4px solid #ff4444;">❌ Contener mayúsculas</div>
+      <div style="background:#11192e;margin-bottom:12px;padding:15px;border-radius:12px;color:#d4def0;border-left:4px solid #ff4444;">❌ Contener minúsculas</div>
+      <div style="background:#11192e;margin-bottom:12px;padding:15px;border-radius:12px;color:#d4def0;border-left:4px solid #ff4444;">❌ Contener números</div>
+      <div style="background:#11192e;margin-bottom:12px;padding:15px;border-radius:12px;color:#d4def0;border-left:4px solid #ff4444;">❌ Contener símbolos especiales</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOTO separadora -->
+<div style="max-width:700px;margin:60px auto 0;padding:10px;border:3px solid #00ffe0;border-radius:15px;box-shadow:0 0 20px rgba(0,255,224,0.3);background:#0b1220;">
+  <img src="https://www.auditool.org/images/images/ciber.jpg" alt="Ciberseguridad" style="width:100%;border-radius:10px;display:block;">
+</div>
+
+<!-- ===== QUIZ PRO ===== -->
+<section id="quiz">
+  <div class="quiz-header">
+    <span class="quiz-badge">CYBER INTELLIGENCE TEST</span>
+    <h2>🛡️ Test de Inteligencia</h2>
+    <p>Pon a prueba tus conocimientos sobre ciberseguridad con este test de nivel avanzado.</p>
+  </div>
+  <div class="quiz-box">
+    <div class="quiz-top">
+      <span class="quiz-progress-label">Puntuación</span>
+      <span id="score" class="quiz-score-badge">0 pts</span>
+    </div>
+    <p id="question" class="quiz-question"></p>
+    <div id="answers" class="quiz-answers"></div>
+    <p id="feedback" class="quiz-feedback"></p>
+    <button id="nextBtn" onclick="nextQuestion()" class="quiz-next-btn" style="display:none;">Siguiente pregunta →</button>
+  </div>
+</section>
+<style>
+#quiz{padding:120px 8%;background:radial-gradient(circle at top left,rgba(99,102,241,0.08),transparent 50%),radial-gradient(circle at bottom right,rgba(0,229,255,0.05),transparent 50%),#060d1f;color:white;font-family:'Poppins',sans-serif;position:relative;overflow:hidden;}
+.quiz-header{text-align:center;margin-bottom:60px;}
+.quiz-badge{display:inline-block;padding:10px 22px;border-radius:50px;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.35);color:#818cf8;font-size:13px;font-weight:700;letter-spacing:3px;margin-bottom:25px;}
+.quiz-header h2{font-size:52px;color:#818cf8;margin-bottom:18px;text-shadow:0 0 30px rgba(99,102,241,0.5);}
+.quiz-header p{max-width:700px;margin:auto;color:#cbd5e1;font-size:18px;line-height:1.8;}
+.quiz-box{max-width:780px;margin:auto;background:rgba(10,14,35,0.92);border:1px solid rgba(99,102,241,0.2);border-radius:28px;padding:50px;backdrop-filter:blur(16px);box-shadow:0 0 60px rgba(99,102,241,0.1),inset 0 1px 0 rgba(255,255,255,0.05);}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px;padding-bottom:25px;border-bottom:1px solid rgba(99,102,241,0.15);}
+.quiz-progress-label{color:#6b7280;font-size:13px;letter-spacing:2px;font-weight:600;text-transform:uppercase;}
+.quiz-score-badge{background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(0,229,255,0.1));border:1px solid rgba(99,102,241,0.4);color:#818cf8;padding:8px 20px;border-radius:50px;font-weight:700;font-size:15px;}
+.quiz-question{font-size:20px;color:#e2e8f0;line-height:1.75;margin-bottom:30px;font-weight:500;}
+.quiz-answers{display:flex;flex-direction:column;gap:12px;margin-bottom:25px;}
+.quiz-answers button{background:rgba(15,23,42,0.8);border:1px solid rgba(99,102,241,0.2);color:#c4cdd9;padding:16px 22px;border-radius:14px;cursor:pointer;text-align:left;font-size:15px;font-family:'Poppins',sans-serif;transition:0.25s;position:relative;overflow:hidden;}
+.quiz-answers button::before{content:'';position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(180deg,#818cf8,#00e5ff);transform:scaleY(0);transition:0.25s;transform-origin:top;}
+.quiz-answers button:hover{border-color:rgba(99,102,241,0.5);color:white;background:rgba(99,102,241,0.12);transform:translateX(4px);}
+.quiz-answers button:hover::before{transform:scaleY(1);}
+.quiz-answers button:disabled{cursor:not-allowed;opacity:0.6;}
+.quiz-feedback{font-size:16px;line-height:1.75;padding:18px 22px;border-radius:14px;background:rgba(15,23,42,0.6);border:1px solid rgba(255,255,255,0.06);min-height:10px;}
+.quiz-next-btn{margin-top:10px;padding:14px 32px;background:linear-gradient(135deg,#4f46e5,#6366f1);border:none;color:white;border-radius:50px;font-size:15px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer;transition:0.3s;box-shadow:0 0 20px rgba(99,102,241,0.3);}
+.quiz-next-btn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(99,102,241,0.5);}
+@media(max-width:768px){#quiz{padding:80px 6%;}.quiz-header h2{font-size:34px;}.quiz-box{padding:30px 24px;}.quiz-question{font-size:17px;}}
+</style>
+
+<!-- ===== PRESENTACIÓN PRO ===== -->
+<section id="presentacion">
+  <div class="pres-bg-orb"></div>
+  <div class="pres-content">
+    <span class="pres-badge">PROYECTO FINAL</span>
+    <h2>📄 Informe y Presentación</h2>
+    <p>Accede al documento completo del proyecto CyberX, con toda la investigación, análisis y conclusiones sobre ciberseguridad avanzada.</p>
+    <div class="pres-card">
+      <div class="pres-card-icon">📊</div>
+      <div class="pres-card-text">
+        <h3>CyberX — Presentación Completa</h3>
+        <p>Documento interactivo con todos los apartados del proyecto, diseñado en Canva con recursos visuales avanzados.</p>
+      </div>
+      <a href="https://canva.link/bghibacbptklpia" target="_blank" class="pres-btn">
+        Abrir Presentación <span>↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+#presentacion{
+  padding:120px 8%;
+  background:radial-gradient(circle at center,rgba(0,255,224,0.06),transparent 60%),#040a18;
+  color:white;font-family:'Poppins',sans-serif;
+  position:relative;overflow:hidden;text-align:center;
+}
+.pres-bg-orb{
+  position:absolute;width:700px;height:700px;
+  background:radial-gradient(circle,rgba(0,255,224,0.05),transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  border-radius:50%;pointer-events:none;
+}
+.pres-content{position:relative;z-index:2;max-width:800px;margin:auto;}
+.pres-badge{display:inline-block;padding:10px 22px;border-radius:50px;background:rgba(0,255,224,0.1);border:1px solid rgba(0,255,224,0.3);color:#00ffe0;font-size:13px;font-weight:700;letter-spacing:3px;margin-bottom:25px;}
+#presentacion h2{font-size:52px;color:#00ffe0;margin-bottom:20px;text-shadow:0 0 30px rgba(0,255,224,0.4);}
+#presentacion > .pres-content > p{color:#cbd5e1;font-size:18px;line-height:1.8;margin-bottom:50px;max-width:650px;margin-left:auto;margin-right:auto;}
+.pres-card{
+  display:flex;align-items:center;gap:28px;
+  background:rgba(10,18,38,0.9);
+  border:1px solid rgba(0,255,224,0.18);
+  border-radius:24px;padding:36px 40px;
+  backdrop-filter:blur(14px);
+  box-shadow:0 0 50px rgba(0,255,224,0.08);
+  text-align:left;transition:0.4s;
+}
+.pres-card:hover{border-color:rgba(0,255,224,0.4);box-shadow:0 0 60px rgba(0,255,224,0.15);transform:translateY(-4px);}
+.pres-card-icon{font-size:44px;flex-shrink:0;width:88px;height:88px;display:flex;align-items:center;justify-content:center;background:rgba(0,255,224,0.08);border:1px solid rgba(0,255,224,0.2);border-radius:22px;box-shadow:0 0 25px rgba(0,255,224,0.12);}
+.pres-card-text{flex:1;}
+.pres-card-text h3{font-size:22px;color:#00ffe0;margin-bottom:10px;}
+.pres-card-text p{color:#9fb3c8;font-size:15px;line-height:1.7;}
+.pres-btn{
+  flex-shrink:0;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 28px;
+  background:linear-gradient(135deg,#00ffe0,#00bcd4);
+  color:#020c1b;
+  text-decoration:none;border-radius:50px;
+  font-size:15px;font-weight:800;
+  transition:0.3s;white-space:nowrap;
+  box-shadow:0 0 25px rgba(0,255,224,0.35);
+}
+.pres-btn:hover{transform:scale(1.06);box-shadow:0 0 40px rgba(0,255,224,0.55);}
+.pres-btn span{font-size:18px;transition:0.3s;}
+.pres-btn:hover span{transform:translate(2px,-2px);}
+@media(max-width:768px){#presentacion{padding:80px 6%;}#presentacion h2{font-size:34px;}.pres-card{flex-direction:column;text-align:center;}.pres-btn{width:100%;justify-content:center;}}
+</style>
+
+<footer>
+  <div style="background:linear-gradient(180deg,#060d1f,#020810);border-top:1px solid rgba(0,255,224,0.12);padding:40px 20px;text-align:center;font-family:'Poppins',sans-serif;">
+    <div style="font-size:22px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,#00ffe0,#4d7dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px;">CyberX</div>
+    <p style="color:#4a5568;font-size:14px;letter-spacing:1px;">Proyecto de Ciberseguridad Avanzada</p>
+  </div>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+// --- TEST DE CONTRASEÑAS ---
+const pwInput = document.getElementById("password-test");
+const pwScore = document.getElementById("pw-score");
+const pwLevel = document.getElementById("pw-level");
+const pwBar   = document.getElementById("pw-bar");
+const pwDetails = document.getElementById("pw-details");
+
+pwInput.addEventListener("input", () => {
+  let pass = pwInput.value;
+  let points = 0;
+
+  let rules = [
+    { text: "Mínimo 8 caracteres",       valid: pass.length >= 8 },
+    { text: "Contener mayúsculas",        valid: /[A-Z]/.test(pass) },
+    { text: "Contener minúsculas",        valid: /[a-z]/.test(pass) },
+    { text: "Contener números",           valid: /[0-9]/.test(pass) },
+    { text: "Contener símbolos especiales", valid: /[!@#$%^&*(),.?\":{}|<>]/.test(pass) }
+  ];
+
+  rules.forEach(rule => { if (rule.valid) points += 2; });
+
+  pwScore.innerHTML = points + " / 10";
+
+  let color = "#ff4444";
+  let text  = "Muy Débil";
+  if (points >= 3) { color = "#ff8800"; text = "Débil"; }
+  if (points >= 5) { color = "#ffd000"; text = "Aceptable"; }
+  if (points >= 7) { color = "#00c8ff"; text = "Fuerte"; }
+  if (points >= 9) { color = "#00ff88"; text = "Muy Segura"; }
+
+  pwLevel.innerHTML    = text;
+  pwLevel.style.color  = color;
+  pwBar.style.width    = (points * 10) + "%";
+  pwBar.style.background = color;
+
+  pwDetails.innerHTML = "";
+  rules.forEach(rule => {
+    let div = document.createElement("div");
+    div.style.cssText = "background:#11192e;margin-bottom:12px;padding:15px;border-radius:12px;color:#d4def0;";
+    if (rule.valid) {
+      div.style.borderLeft = "4px solid #00ff88";
+      div.innerHTML = "✅ " + rule.text;
+    } else {
+      div.style.borderLeft = "4px solid #ff4444";
+      div.innerHTML = "❌ " + rule.text;
+    }
+    pwDetails.appendChild(div);
+  });
+});
+
+// --- QUIZ ---
+const quiz = [
+  { q: "¿Cuál es el indicador más fiable de un ataque APT?", a: [
+    { text: "Movimientos laterales + persistencia + robo de credenciales", correct: true,  exp: "Correcto. Un APT implica movimiento silencioso, persistencia y robo de información durante largo tiempo." },
+    { text: "Antivirus detecta un virus",   correct: false, exp: "Incorrecto. Eso es un evento puntual, no un APT." },
+    { text: "Pop-ups en navegador",         correct: false, exp: "Incorrecto. Eso suele ser adware, no un APT." },
+    { text: "PC lento",                     correct: false, exp: "Incorrecto. Puede ser muchos factores, no necesariamente un ataque avanzado." }
+  ]},
+  { q: "¿Qué ataque sufrió Colonial Pipeline?", a: [
+    { text: "Spyware",    correct: false, exp: "Incorrecto. Spyware espía, pero no bloquea sistemas." },
+    { text: "Phishing",   correct: false, exp: "Incorrecto. Puede ser una entrada, pero no el ataque final." },
+    { text: "Ransomware", correct: true,  exp: "Correcto. Fue un ataque de ransomware que cifró sistemas y pidió rescate." },
+    { text: "DDoS",       correct: false, exp: "Incorrecto. No fue saturación de tráfico." }
+  ]},
+  { q: "¿Qué vulnerabilidad explotó WannaCry?", a: [
+    { text: "Heartbleed",    correct: false, exp: "Incorrecto. No fue usada en WannaCry." },
+    { text: "EternalBlue",   correct: true,  exp: "Correcto. WannaCry explotó EternalBlue en sistemas Windows." },
+    { text: "SQL Injection", correct: false, exp: "Incorrecto. Eso afecta bases de datos web." },
+    { text: "XSS",           correct: false, exp: "Incorrecto. Es un ataque web, no de propagación masiva." }
+  ]},
+  { q: "¿Qué caracteriza mejor a una amenaza tipo APT?", a: [
+    { text: "Ataque rápido que roba datos en minutos y desaparece",                    correct: false, exp: "Incorrecto. Eso es típico de malware simple." },
+    { text: "Uso de un solo virus que infecta masivamente sin control humano",          correct: false, exp: "Incorrecto. Eso describe malware automatizado." },
+    { text: "Ataque dirigido, silencioso y prolongado con acceso persistente a la red", correct: true,  exp: "Correcto. Un APT es un ataque avanzado, dirigido y persistente con acceso oculto durante largo tiempo." },
+    { text: "Bloqueo total del sistema mediante cifrado inmediato de archivos",         correct: false, exp: "Incorrecto. Eso es ransomware, no APT." }
+  ]}
+];
+
+let current = 0;
+let quizScore = 0;
+
+function loadQuestion() {
+  document.getElementById("feedback").innerHTML = "";
+  document.getElementById("nextBtn").style.display = "none";
+  let q = quiz[current];
+  document.getElementById("question").innerHTML = q.q;
+  let html = "";
+  q.a.forEach(ans => {
+    html += `<button onclick="selectAnswer(${ans.correct}, \`${ans.exp}\`)" style="display:block;margin:8px 0;padding:10px;width:100%;border-radius:8px;border:none;cursor:pointer;">${ans.text}</button>`;
+  });
+  document.getElementById("answers").innerHTML = html;
+}
+
+function selectAnswer(correct, explanation) {
+  let feedback = document.getElementById("feedback");
+  if (correct) {
+    quizScore++;
+    feedback.style.color = "lime";
+    feedback.innerHTML = "✔ Correcto<br>" + explanation;
+  } else {
+    feedback.style.color = "red";
+    feedback.innerHTML = "✖ Incorrecto<br>" + explanation;
+  }
+  document.getElementById("score").innerHTML = "Puntuación: " + quizScore;
+  document.getElementById("nextBtn").style.display = "block";
+  document.querySelectorAll("#answers button").forEach(b => b.disabled = true);
+}
+
+function nextQuestion() {
+  current++;
+  if (current < quiz.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("quiz").innerHTML = `
+      <h2>🎯 Quiz terminado</h2>
+      <p>Tu puntuación final es: <b>${quizScore}/${quiz.length}</b></p>
+      <p>${quizScore === quiz.length ? "🔥 Nivel experto en ciberseguridad" : "📚 Sigue aprendiendo, vas por buen camino"}</p>
+    `;
+  }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
